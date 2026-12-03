@@ -38,12 +38,9 @@ export NX_TUI=false
 export TURBO_UI=false
 export IPHONE_15PM=00008130-001A0C623460001C
 export NOTE_9=26845dbd1c1c7ece
-export FFMPEG_ENCODER=h264_videotoolbox
 
 export EDITOR=vim
 export VISUAL=vim
-# need to disable vim from terminal/omzsh
-bindkey -e
 
 # ------ OS-SPECIFIC ------
 # mac
@@ -52,4 +49,9 @@ if [ "$(uname)" = "Darwin" ]; then
     sudo dscacheutil -flushcache
     sudo killall -HUP mDNSResponder
   }
+
+  export FFMPEG_ENCODER=h264_videotoolbox
+
+  # need to disable vim from terminal/omzsh
+  bindkey -e
 fi
