@@ -11,11 +11,17 @@ alias gcp="git cherry-pick"
 alias gP="git push"
 alias gf="git fetch"
 alias gpnv="git push --no-verify"
-alias gps="git push --set-upstream origin"
-alias gpsnv="git push --no-verify --set-upstream origin"
 alias gpod="git pull origin develop"
 alias gpom="git pull origin main"
 alias gaagca="git add . && git commit --amend"
+
+gps() {
+  git push --set-upstream origin "${1:-$(git branch --show-current)}"
+}
+
+gpsnv() {
+  git push --no-verify --set-upstream origin "${1:-$(git branch --show-current)}"
+}
 
 # nav
 alias g="cd /$HOME/Developer"
