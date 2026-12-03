@@ -32,8 +32,6 @@ alias k="kubectl"
 
 # node tooling
 alias nx="pnpm nx"
-alias moon="pnpm moon"
-alias turbo="pnpm turbo"
 
 # ------ ENV ------
 export NX_TUI=false
