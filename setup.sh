@@ -4,7 +4,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ln -sfn "$SCRIPT_DIR/.cext" "$HOME/.cext"
 . "$SCRIPT_DIR/scripts/edit-region.sh"
 
-# MARK: setup zshrc
+# MARK: zshrc
 ZSHRC="$HOME/.zshrc"
 touch "$ZSHRC"
 
@@ -12,7 +12,7 @@ update_managed_region "$ZSHRC" "#" <<EOF
 . "$HOME/.cext/.zsh-ext"
 EOF
 
-# MARK: setup vim
+# MARK: vim
 if [ ! -d "$HOME/.vim" ]; then
   mkdir "$HOME/.vim"
 fi
@@ -33,8 +33,14 @@ EOF
 
 vim +PlugUpdate +qall
 
-# MARK: setup screen
+# MARK: screen
 ln -sfn "$SCRIPT_DIR/.screenrc" "$HOME/.screenrc"
 
-# MARK: setup git
+# MARK: git
 git config --global core.excludesFile "$HOME/.cext/.gitignore-ext"
+
+# MARK: agents
+mkdir -p "$HOME/.claude"
+ln -sfn "$SCRIPT_DIR/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+mkdir -p "$HOME/.codex"
+ln -sfn "$SCRIPT_DIR/AGENTS.md" "$HOME/.codex/AGENTS.md"
