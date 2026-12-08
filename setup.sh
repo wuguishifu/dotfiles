@@ -44,3 +44,7 @@ mkdir -p "$HOME/.claude"
 ln -sfn "$SCRIPT_DIR/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 mkdir -p "$HOME/.codex"
 ln -sfn "$SCRIPT_DIR/AGENTS.md" "$HOME/.codex/AGENTS.md"
+
+# MARK: agent scripts
+mkdir -p "$HOME/.agents/scripts"
+ln -sfn "$SCRIPT_DIR/scripts/gpg-status.bash" "$HOME/.agents/scripts/gpg-status.bash"

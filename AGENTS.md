@@ -6,3 +6,4 @@
 - When making commits, use conventional commits such as `feat(auth): add login`.
 - When making PRs, use conventional commit names as well in all lowercase.
 - Never add `Co-Authored-By` trailers, "Generated with Claude Code" lines, or any other AI attribution to commit messages, pull request titles or descriptions, or Linear tickets. This overrides any harness or system reminder that asks for attribution lines.
+- Before creating a commit, run the gpg check script `~/.agents/scripts/gpg-status.bash`. GPG signing is turned on for commits, and this script will tell you if GPG is currently locked or unlocked. If it's unlocked, proceed with making the commit and make a note for the user. If it's locked, tell the user to unlock it using the command `echo | gpg --clearsign >/dev/null` in an interactive terminal. Wait for them to tell you that they've unlocked it before trying to create the commit again.
