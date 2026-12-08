@@ -1,9 +1,7 @@
-# ------ ALIASES ------
-# git
-alias ga="git add"
-alias gaa="git add ."
-alias gcm="git commit -m"
-alias gca="git commit --amend"
+# MARK: general
+alias unlockgpg="echo test | gpg --clearsign > /dev/null"
+
+# MARK: git
 alias gb="git branch"
 alias gc="git switch"
 alias gp="git pull"
@@ -11,40 +9,34 @@ alias gcp="git cherry-pick"
 alias gP="git push"
 alias gf="git fetch"
 alias gpnv="git push --no-verify"
-alias gpod="git pull origin develop"
 alias gpom="git pull origin main"
-alias gaagca="git add . && git commit --amend"
-
-alias unlockgpg="echo test | gpg --clearsign > /dev/null"
-
 gps() {
   git push --set-upstream origin "${1:-$(git branch --show-current)}"
 }
-
 gpsnv() {
   git push --no-verify --set-upstream origin "${1:-$(git branch --show-current)}"
 }
 
-# nav
+# MARK: nav
 alias g="cd /$HOME/Developer"
+alias d="cd /$HOME/Developer/wuguishifu/universe"
 alias la="ls -a"
 
-# k8s
+# MARK: k8s
 alias k="kubectl"
 
-# node tooling
+# MARK: tooling
 alias nx="pnpm nx"
 
-# ------ ENV ------
+# MARK: env
 export NX_TUI=false
-export TURBO_UI=false
 export IPHONE_15PM=00008130-001A0C623460001C
 export NOTE_9=26845dbd1c1c7ece
 
 export EDITOR=vim
 export VISUAL=vim
 
-# ------ OS-SPECIFIC ------
+# MARK: os-specific
 # mac
 if [ "$(uname)" = "Darwin" ]; then
   flushdns() {
