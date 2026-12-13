@@ -47,7 +47,7 @@ done < <(printf '%s\n' "$listing" | awk -F: '
 ')
 
 if (( any_locked )); then
-  echo "Result: LOCKED — unlock by running 'echo | gpg --clearsign >/dev/null' in an interactive terminal."
+  echo "Result: LOCKED — unlock by running 'echo | gpg --clearsign${want:+ -u $want} >/dev/null' in an interactive terminal."
   exit 1
 fi
 echo "Result: unlocked"
