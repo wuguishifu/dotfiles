@@ -1,5 +1,6 @@
 # MARK: general
 alias unlockgpg="echo test | gpg --clearsign > /dev/null"
+alias persistentunlockgpg="caffeinate while true; do unlockgpg; sleep 300; done"
 
 # MARK: git
 alias gb="git branch"
