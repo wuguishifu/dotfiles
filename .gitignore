@@ -3,3 +3,10 @@ plug.vim
 .vim/tmp/*
 .vim/.netrwhist
 .vim/plugged/*
+
+# ssh (~/.ssh/keys links here, only ever commit public keys)
+.ssh/*
+!.ssh/config
+!.ssh/keys/
+.ssh/keys/*
+!.ssh/keys/*.pub

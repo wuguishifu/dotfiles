@@ -36,6 +36,25 @@ vim +PlugUpdate +qall
 # MARK: screen
 ln -sfn "$SCRIPT_DIR/.screenrc" "$HOME/.screenrc"
 
+# MARK: ssh
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+if [ -d "$HOME/.ssh/keys" ] && [ ! -L "$HOME/.ssh/keys" ]; then
+  echo "warning: $HOME/.ssh/keys is a real directory, not linking public keys" >&2
+else
+  ln -sfn "$SCRIPT_DIR/.ssh/keys" "$HOME/.ssh/keys"
+fi
+# ssh refuses to read group/world-writable config files
+chmod go-w "$SCRIPT_DIR/.ssh/config"
+
+SSH_CONFIG="$HOME/.ssh/config"
+touch "$SSH_CONFIG"
+# `Match all` closes any preceding Host block, which would otherwise scope the Include
+update_managed_region "$SSH_CONFIG" "#" <<EOF
+Match all
+  Include "$SCRIPT_DIR/.ssh/config"
+EOF
+
 # MARK: git
 git config --global core.excludesFile "$HOME/.cext/.gitignore-ext"
 
