@@ -29,6 +29,10 @@ alias k="kubectl"
 # MARK: tooling
 alias nx="pnpm nx"
 
+# MARK: llms
+# ~/.cext is a symlink into the dotfiles repo, so `..` is the repo root
+. "$HOME/.cext/../llms/claude-lms.sh"
+
 # MARK: env
 export NX_TUI=false
 export IPHONE_15PM=00008130-001A0C623460001C
